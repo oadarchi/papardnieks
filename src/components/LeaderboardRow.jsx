@@ -5,19 +5,23 @@ export default function LeaderboardRow({ rank, name, color, score }) {
   return (
     <div
       style={{ borderLeftColor: color }}
-      className={`flex items-center gap-4 rounded-2xl border-l-8 px-6 py-5 transition-all duration-500 ${
-        isLeader ? 'bg-fire/15 scale-[1.02]' : 'bg-white/5'
+      className={`flex items-center gap-4 rounded-lg border-l-8 px-6 py-5 transition-all duration-500 ${
+        isLeader
+          ? 'scale-[1.02] border border-ember/40 bg-fire/15'
+          : 'border border-ember/10 bg-parchment/5'
       }`}
     >
       <div className="flex w-12 shrink-0 items-center justify-center">
         {isLeader ? (
-          <Crown className="text-fire" size={36} />
+          <Crown className="text-ember" size={36} />
         ) : (
-          <span className="font-display text-3xl font-bold text-white/40 tabular-nums">{rank}</span>
+          <span className="font-display text-3xl font-medium tabular-nums text-parchment/40">
+            {rank}
+          </span>
         )}
       </div>
-      <div className="flex-1 truncate font-display text-3xl font-bold text-white">{name}</div>
-      <div className="font-display text-4xl font-extrabold tabular-nums text-fire">{score}</div>
+      <div className="flex-1 truncate font-display text-3xl font-medium text-parchment">{name}</div>
+      <div className="font-display text-4xl font-semibold tabular-nums text-ember">{score}</div>
     </div>
   )
 }

@@ -51,40 +51,63 @@ export default function Task() {
 
   if (!team || !task) {
     return (
-      <div className="flex min-h-dvh items-center justify-center text-white/60">Ielādē…</div>
+      <div className="flex min-h-dvh items-center justify-center bg-parchment text-mist">
+        Ielādē…
+      </div>
     )
   }
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh bg-parchment">
       <SyncStatus />
       <div className="mx-auto max-w-app px-4 pb-10 pt-4">
         <button
           type="button"
           onClick={back}
-          className="mb-4 inline-flex items-center gap-1 text-white/60 hover:text-white"
+          className="mb-4 inline-flex items-center gap-1 font-display text-xs uppercase tracking-widest text-mist hover:text-fire"
         >
-          <ArrowLeft size={18} /> Atpakaļ
+          <ArrowLeft size={16} /> Atpakaļ
         </button>
 
-        <div className="mb-1 font-display text-xs text-white/40">#{task.order_index}</div>
-        <h1 className="font-display text-2xl font-extrabold text-white">{task.title}</h1>
-        {task.description && <p className="mt-2 text-white/70">{task.description}</p>}
-
-        {task.location_hint && (
-          <div className="mt-3 flex items-start gap-2 rounded-xl bg-grass/10 p-3 text-grass">
-            <MapPin size={18} className="mt-0.5 shrink-0" />
-            <span className="text-sm">{task.location_hint}</span>
+        {/* Virsraksta bloks ar lielo numuru — kā parauga detail-top */}
+        <div className="flex items-start gap-3 border-b border-[var(--border2)] pb-5">
+          <div className="font-display text-5xl font-medium leading-none text-fire">
+            {task.order_index}
           </div>
+          <div>
+            <h1 className="font-display text-xl font-medium text-ink">{task.title}</h1>
+            <div className="mt-1 font-fell text-sm italic text-mist">
+              Vērtība: {task.points} punkti
+            </div>
+          </div>
+        </div>
+
+        {task.description && (
+          <>
+            <div className="section-hd mt-5">Uzdevuma teksts</div>
+            <div className="quote-box">
+              <p className="whitespace-pre-line pl-2 font-fell text-base italic leading-relaxed text-ink">
+                {task.description}
+              </p>
+            </div>
+          </>
         )}
 
-        <div className="mt-4 text-sm text-fire">Vērtība: {task.points} punkti</div>
+        {task.location_hint && (
+          <div className="mt-4 flex items-start gap-2 rounded border border-leaf/20 bg-leaf/5 p-3 text-leaf">
+            <MapPin size={18} className="mt-0.5 shrink-0" />
+            <span className="font-fell text-sm italic">{task.location_hint}</span>
+          </div>
+        )}
 
         <div className="mt-6">
           {shown ? (
             <ResultPanel result={shown} onBack={back} />
           ) : (
-            <SubmissionForm task={task} submitting={submitting} onSubmit={handleSubmit} />
+            <>
+              <div className="section-hd">Tava atbilde</div>
+              <SubmissionForm task={task} submitting={submitting} onSubmit={handleSubmit} />
+            </>
           )}
         </div>
       </div>
@@ -103,14 +126,14 @@ function ResultPanel({ result, onBack }) {
   }
   if (result.is_correct) {
     return (
-      <Panel icon={CheckCircle2} cls="text-grass" title="Pareizi! 🎉">
+      <Panel icon={CheckCircle2} cls="text-leaf" title="Pareizi! 🎉">
         +{result.score} punkti komandai.
         <BackBtn onBack={onBack} />
       </Panel>
     )
   }
   return (
-    <Panel icon={XCircle} cls="text-red-400" title="Diemžēl nepareizi">
+    <Panel icon={XCircle} cls="text-fire" title="Diemžēl nepareizi">
       Šoreiz punkti netika piešķirti.
       <BackBtn onBack={onBack} />
     </Panel>
@@ -119,10 +142,10 @@ function ResultPanel({ result, onBack }) {
 
 function Panel({ icon: Icon, cls, title, children }) {
   return (
-    <div className="rounded-2xl bg-white/5 p-6 text-center">
+    <div className="rounded border border-[var(--border)] bg-parchment2 p-6 text-center shadow-parch">
       <Icon className={`mx-auto mb-3 ${cls}`} size={48} />
-      <h2 className="font-display text-xl font-bold text-white">{title}</h2>
-      <p className="mt-2 text-white/70">{children}</p>
+      <h2 className="font-display text-xl font-medium text-ink">{title}</h2>
+      <p className="mt-2 font-fell italic text-ink2">{children}</p>
     </div>
   )
 }
@@ -132,7 +155,7 @@ function BackBtn({ onBack }) {
     <button
       type="button"
       onClick={onBack}
-      className="mt-5 w-full rounded-xl bg-grass px-4 py-3 font-display font-bold text-night active:scale-[0.99]"
+      className="mt-5 w-full rounded bg-fire px-4 py-3 font-display text-sm font-medium uppercase tracking-widest text-parchment transition hover:bg-[#d4601e] active:scale-[0.99]"
     >
       Uz uzdevumiem
     </button>

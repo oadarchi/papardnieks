@@ -1,11 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=IM+Fell+English:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --border: rgba(100, 80, 30, 0.3);
+  --border2: rgba(100, 80, 30, 0.15);
 }
 
 html,
@@ -16,8 +18,56 @@ body,
 
 body {
   margin: 0;
-  background-color: #052e16;
-  color: #fff;
-  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #f0e8d0;
+  color: #1a1610;
+  font-family: 'Crimson Pro', Georgia, serif;
   -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  /* Pergamenta robežas — atkārtoti lietoti komponenti */
+  .parch-border {
+    border: 1px solid var(--border);
+  }
+  .parch-border2 {
+    border: 1px solid var(--border2);
+  }
+
+  /* Sekcijas virsraksts ar līniju (no parauga .section-hd) */
+  .section-hd {
+    @apply mb-2 flex items-center gap-2 font-display text-[0.65rem] uppercase text-mist;
+    letter-spacing: 0.28em;
+  }
+  .section-hd::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border2);
+  }
+
+  /* Ornamenta līnijas (vāks) */
+  .ornament-line {
+    flex: 1;
+    max-width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(180, 140, 60, 0.5));
+  }
+  .ornament-line.r {
+    background: linear-gradient(to left, transparent, rgba(180, 140, 60, 0.5));
+  }
+
+  /* Citāta / mīklas teksta kaste */
+  .quote-box {
+    @apply relative rounded parch-border bg-parchment2 px-6 py-5;
+  }
+  .quote-box::before {
+    content: '"';
+    font-family: 'IM Fell English', serif;
+    font-size: 4rem;
+    color: rgba(160, 120, 40, 0.15);
+    position: absolute;
+    top: -8px;
+    left: 8px;
+    line-height: 1;
+  }
 }

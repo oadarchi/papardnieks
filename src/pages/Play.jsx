@@ -20,8 +20,8 @@ export default function Play() {
       <Centered>
         <div className="space-y-2 text-center">
           <div className="text-5xl">🤷</div>
-          <h1 className="font-display text-2xl font-bold">Komanda nav atrasta</h1>
-          <p className="text-white/50">Pārbaudi saiti vai jautā organizatoram.</p>
+          <h1 className="font-display text-2xl font-medium text-ink">Komanda nav atrasta</h1>
+          <p className="text-mist">Pārbaudi saiti vai jautā organizatoram.</p>
         </div>
       </Centered>
     )
@@ -41,21 +41,31 @@ export default function Play() {
   const doneCount = submissions.length
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh bg-parchment">
       <SyncStatus />
-      <div className="mx-auto max-w-app px-4 pb-24 pt-6">
-        <header className="mb-6 flex items-center justify-between">
+
+      {/* Tumšā nakts galvene */}
+      <header className="sticky top-0 z-20 border-b border-ember/20 bg-night px-4 py-3">
+        <div className="mx-auto flex max-w-app items-center justify-between">
           <div>
-            <div className="text-xs uppercase tracking-wide text-white/40">Komanda</div>
-            <h1
-              className="font-display text-3xl font-extrabold"
-              style={{ color: team.color }}
-            >
+            <div className="font-display text-[0.6rem] uppercase tracking-[0.2em] text-ember/70">
+              Komanda
+            </div>
+            <h1 className="font-display text-2xl font-medium" style={{ color: team.color }}>
               {team.name}
             </h1>
           </div>
           <ScoreBadge score={totalScore} />
-        </header>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-app px-4 pb-24 pt-6">
+        <div className="mb-5 flex items-center justify-center gap-3">
+          <div className="ornament-line" />
+          <span className="text-gold/70">❦</span>
+          <div className="ornament-line r" />
+        </div>
+        <div className="section-hd mb-4">Uzdevumi</div>
 
         <div className="space-y-3">
           {tasks.map((task) => (
@@ -71,12 +81,12 @@ export default function Play() {
         </div>
       </div>
 
-      <footer className="fixed inset-x-0 bottom-0 border-t border-white/10 bg-night/90 backdrop-blur">
+      <footer className="fixed inset-x-0 bottom-0 border-t border-ember/20 bg-night/95 backdrop-blur">
         <div className="mx-auto flex max-w-app items-center justify-between px-4 py-3 text-sm">
-          <span className="text-white/60">
+          <span className="font-fell italic text-parchment/60">
             {doneCount}/{tasks.length} uzdevumi izpildīti
           </span>
-          <span className="font-display font-bold text-fire">{totalScore} punkti</span>
+          <span className="font-display font-medium text-ember">{totalScore} punkti</span>
         </div>
       </footer>
     </div>
@@ -85,6 +95,8 @@ export default function Play() {
 
 function Centered({ children }) {
   return (
-    <div className="flex min-h-dvh items-center justify-center px-6 text-white/70">{children}</div>
+    <div className="flex min-h-dvh items-center justify-center bg-parchment px-6 text-ink2">
+      {children}
+    </div>
   )
 }

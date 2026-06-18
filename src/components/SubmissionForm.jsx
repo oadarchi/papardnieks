@@ -40,7 +40,7 @@ export default function SubmissionForm({ task, submitting, onSubmit }) {
           value={number}
           onChange={(e) => setNumber(e.target.value)}
           placeholder="Ievadi skaitli"
-          className="w-full rounded-xl bg-white/10 px-4 py-3 text-lg text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-grass"
+          className="w-full rounded border border-[var(--border)] bg-parchment2 px-4 py-3 font-body text-lg text-ink placeholder-mist outline-none focus:border-fire focus:ring-1 focus:ring-fire"
         />
       )}
 
@@ -50,12 +50,12 @@ export default function SubmissionForm({ task, submitting, onSubmit }) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Ievadi atbildi"
-          className="w-full rounded-xl bg-white/10 px-4 py-3 text-lg text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-grass"
+          className="w-full rounded border border-[var(--border)] bg-parchment2 px-4 py-3 font-body text-lg text-ink placeholder-mist outline-none focus:border-fire focus:ring-1 focus:ring-fire"
         />
       )}
 
       {needsFile && (
-        <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-white/20 bg-white/5 px-4 py-8 text-center text-white/60 transition hover:border-grass hover:text-white">
+        <label className="flex cursor-pointer flex-col items-center gap-2 rounded border-2 border-dashed border-[var(--border)] bg-parchment2 px-4 py-8 text-center font-fell italic text-mist transition hover:border-fire hover:text-fire">
           <FileIcon size={32} />
           <span>{file ? file.name : task.type === 'video' ? 'Ierakstīt / izvēlēties video' : 'Uzņemt / izvēlēties foto'}</span>
           <input
@@ -71,9 +71,9 @@ export default function SubmissionForm({ task, submitting, onSubmit }) {
       <button
         type="submit"
         disabled={!canSubmit || submitting}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-grass px-4 py-3 font-display text-lg font-bold text-night transition disabled:opacity-40 active:scale-[0.99]"
+        className="flex w-full items-center justify-center gap-2 rounded bg-fire px-4 py-3 font-display text-sm font-medium uppercase tracking-widest text-parchment transition hover:bg-[#d4601e] disabled:opacity-40 active:scale-[0.99]"
       >
-        <Send size={20} />
+        <Send size={18} />
         {submitting ? 'Sūta…' : 'Iesniegt'}
       </button>
     </form>
